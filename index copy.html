@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madrid in 24 Hours — my favourite day in the city</title>
+<meta name="description" content="A playful guide to Madrid: an illustrated map, neighbourhoods, a full day from first coffee to last dance, and a planner to build your own day.">
+<meta name="theme-color" content="#FFD6C9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23FFB627' stroke='%231B1B1B' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   MADRID IN 24 HOURS
+   1. tokens · 2. base · 3. nav · 4. hero · 5. sections & cards
+   6. map · 7. neighbourhoods · 8. the day · 9. modal
+   10. planner · 11. tips · 12. about/footer · 13. clock · 14. responsive
+   ========================================================= */
+:root {
+  --ink: #1B1B1B; --paper: #FFF8EC; --white: #FFFFFF;
+  --tomato: #E63B2E; --saffron: #FFB627; --sky: #5BC0EB; --leaf: #2BA84A; --pink: #FF8FAB; --violet: #7B5CD6;
+  --food: #FFB627; --culture: #5BC0EB; --chill: #2BA84A; --shopping: #FF8FAB; --nightlife: #9B7BEA;
+  --bg: #FFD6C9; --fg: var(--ink);
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 22px; --shadow: 6px 6px 0 var(--ink);
+  --nav-h: 68px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.55 var(--sans); overflow-x: clip; transition: color .5s ease; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--saffron); color: var(--ink); }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg { display: block; }
+#sky { position: fixed; inset: 0; z-index: -2; background: var(--bg); }
+#stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 28% 62%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 44% 30%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 63% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 78% 44%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 90% 78%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 8% 86%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 54% 82%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 36% 92%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 70% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 20% 40%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 84% 24%, #fff 50%, transparent 51%);
+}
+
+/* ---------- 3. nav ---------- */
+.nav {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(calc(100% - 24px), 1120px);
+  height: var(--nav-h); display: flex; align-items: center; gap: 16px; padding: 0 12px 0 20px;
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink);
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 20px/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.logo i { width: 26px; height: 26px; border-radius: 50%; background: var(--saffron); border: 3px solid var(--ink); display: inline-block; }
+.nav ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 4px; }
+.nav ul a { display: block; padding: 10px 12px; border-radius: 999px; text-decoration: none; font: 700 14px/1 var(--sans); }
+.nav ul a:hover, .nav ul a.active { background: var(--ink); color: var(--paper); }
+.fav-pill { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 999px; background: var(--pink); font: 700 14px/1 var(--sans); text-decoration: none; white-space: nowrap; }
+.burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: var(--saffron); cursor: pointer; }
+.burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2.5px; background: var(--ink); border-radius: 2px; margin: 0 auto; position: relative; content: ""; }
+.burger span::before { position: absolute; top: -6px; } .burger span::after { position: absolute; top: 6px; }
+
+/* ---------- 4. hero ---------- */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 140px 20px 110px; position: relative; }
+.kicker { display: inline-block; font: 700 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--white); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 10px 16px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-3deg); }
+.hero h1 { margin: 28px 0 0; font: 800 clamp(64px, 13vw, 180px)/.86 var(--display); letter-spacing: -.045em; }
+.hero h1 .hl { color: var(--tomato); }
+.hero h1 .num { display: inline-block; background: var(--saffron); color: var(--ink); border: 4px solid var(--ink); border-radius: 26px; padding: 0 .12em .06em; box-shadow: 6px 6px 0 var(--ink); transform: rotate(3deg); margin-top: 10px; }
+.hero p { max-width: 32ch; margin: 28px auto 0; font-size: clamp(18px, 2.2vw, 22px); }
+.hero .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font: 700 15px/1 var(--sans); text-decoration: none; padding: 15px 20px; border-radius: 999px; border: 3px solid var(--ink); background: var(--white); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.dark { background: var(--ink); color: var(--paper); }
+.btn.yellow { background: var(--saffron); }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+.stats span { font: 700 13px/1 var(--sans); background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 8px 12px; }
+.sticker { position: absolute; width: clamp(70px, 10vw, 124px); animation: wobble 6s ease-in-out infinite; }
+.sticker.s1 { top: 16%; left: 7%; } .sticker.s2 { top: 19%; right: 8%; animation-delay: -2s; } .sticker.s3 { bottom: 12%; left: 11%; animation-delay: -4s; } .sticker.s4 { bottom: 14%; right: 10%; animation-delay: -1s; }
+@keyframes wobble { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-8px); } }
+
+/* ---------- 5. sections ---------- */
+.section { position: relative; padding: 110px 20px; }
+.head { max-width: 760px; margin: 0 auto 48px; text-align: center; }
+.eyebrow { display: inline-block; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 999px; }
+.head h2 { margin: 16px 0 12px; font: 800 clamp(40px, 6.5vw, 76px)/.95 var(--display); letter-spacing: -.035em; }
+.head p { margin: 0 auto; max-width: 52ch; font-size: 18px; }
+.panel { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: var(--r); box-shadow: var(--shadow); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 11px; background: var(--white); color: var(--ink); white-space: nowrap; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--v, var(--saffron)); }
+
+/* ---------- 6. map ---------- */
+.map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.map-frame { position: relative; padding: 12px; }
+.map-canvas { position: relative; width: 100%; aspect-ratio: 640 / 520; border-radius: 14px; overflow: hidden; border: 2px solid var(--ink); }
+.map-canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pin { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); border: 3px solid var(--ink); background: var(--v); cursor: pointer; padding: 0; box-shadow: 2px 2px 0 var(--ink); transition: transform .2s; z-index: 2; }
+.pin b { display: block; transform: rotate(45deg); font: 800 14px/1 var(--display); color: var(--ink); }
+.pin:hover, .pin.hot { transform: rotate(-45deg) scale(1.25); z-index: 3; }
+.pin.hot { animation: ping 1s ease-in-out 3; }
+@keyframes ping { 50% { box-shadow: 0 0 0 10px rgba(230, 59, 46, .35); } }
+.pin .tt { position: absolute; left: 50%; bottom: 120%; transform: rotate(45deg) translateX(-50%); transform-origin: left bottom; }
+.map-side { padding: 20px; }
+.map-side h3 { margin: 0 0 12px; font: 800 22px/1 var(--display); }
+.map-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.map-list button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border: 2px solid transparent; border-radius: 12px; background: none; cursor: pointer; font-size: 15px; }
+.map-list button:hover { border-color: var(--ink); background: var(--white); }
+.map-list b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); background: var(--v); font: 800 13px/1 var(--display); }
+.map-list small { display: block; opacity: .7; font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--ink); }
+.map-note { margin: 14px 0 0; font-size: 13px; opacity: .75; }
+
+/* ---------- 7. neighbourhoods ---------- */
+.hoods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hood { position: relative; overflow: hidden; padding: 0 0 20px; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+.hood.pop.in:hover { transform: rotate(0deg) translateY(-4px); }
+.hood .band { height: 86px; background: var(--hc); border-bottom: 3px solid var(--ink); position: relative; }
+.hood .band svg { position: absolute; right: 12px; bottom: -30px; width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+.hood h3 { margin: 18px 20px 4px; font: 800 26px/1 var(--display); letter-spacing: -.02em; padding-right: 70px; }
+.hood .vibe { margin: 0 20px 12px; font-style: italic; opacity: .8; }
+.hood dl { margin: 0 20px 14px; font-size: 15px; }
+.hood dt { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: .65; margin-top: 10px; }
+.hood dd { margin: 4px 0 0; }
+.hood .mine { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 20px; }
+.hood .mine button { cursor: pointer; }
+.hood .mine button:hover { background: var(--saffron); }
+
+/* ---------- 8. the day ---------- */
+.day-intro { padding-bottom: 20px; }
+.filters { position: sticky; top: calc(var(--nav-h) + 22px); z-index: 30; max-width: 1120px; margin: 0 auto; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.filters .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.filters .lbl { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-right: 4px; }
+.fbtn { cursor: pointer; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 12px; background: var(--white); font: 700 13px/1 var(--sans); display: inline-flex; align-items: center; gap: 6px; }
+.fbtn i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--v); }
+.fbtn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.fbtn[aria-pressed="true"] i { border-color: var(--paper); }
+.count { margin-left: auto; font: 700 13px/1 var(--sans); }
+.day { position: relative; padding: 30px 20px 0; }
+.route { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; border-left: 4px dashed var(--fg); opacity: .25; transform: translateX(-2px); }
+.stop { position: relative; display: flex; flex-direction: column; align-items: center; padding: 64px 0; transition: opacity .4s ease, filter .4s ease; }
+.stop.dim { opacity: .22; filter: grayscale(.8); }
+.stop.dim .card { pointer-events: none; }
+.time { position: relative; z-index: 1; font: 800 clamp(64px, 11vw, 140px)/.9 var(--display); letter-spacing: -.04em; margin: 0 0 28px; }
+.card { position: relative; z-index: 2; width: min(100%, 560px); padding: 28px 28px 22px; transform: rotate(var(--rot, -1.5deg)); }
+.stop.r .card { --rot: 1.5deg; }
+@media (min-width: 900px) {
+  .stop.l .card, .stop.l .time { margin-right: 22%; }
+  .stop.r .card, .stop.r .time { margin-left: 22%; }
+}
+.art { position: absolute; top: -46px; right: -18px; width: 124px; height: 124px; border-radius: 50%; border: 3px solid var(--ink); background: var(--c, var(--saffron)); box-shadow: 4px 4px 0 var(--ink); overflow: hidden; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.card:hover .art { transform: rotate(-8deg) scale(1.05); }
+.art svg, .m-art svg { width: 100%; height: 100%; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-right: 96px; }
+.chip.what { background: var(--v); }
+.card h3 { margin: 0 0 8px; font: 800 clamp(28px, 4vw, 40px)/1 var(--display); letter-spacing: -.02em; }
+.card h3 small, .modal h2 small { display: block; margin-top: 6px; font: 500 16px/1.3 var(--sans); letter-spacing: 0; opacity: .75; }
+.card p { margin: 0 0 16px; }
+.tip { display: flex; gap: 10px; align-items: flex-start; background: var(--white); border: 2px dashed var(--ink); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.tip b { white-space: nowrap; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.card-actions .btn { padding: 11px 15px; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+.heart { min-width: 46px; justify-content: center; }
+.heart[aria-pressed="true"] { background: var(--pink); }
+.empty { text-align: center; max-width: 420px; margin: 40px auto; padding: 22px; display: none; }
+.end { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 90px 20px; }
+.end .time { margin-bottom: 18px; }
+.end h2 { margin: 0; font: 800 clamp(40px, 7vw, 88px)/.95 var(--display); letter-spacing: -.035em; }
+.end p { max-width: 36ch; margin: 22px auto 0; font-size: 19px; }
+
+/* ---------- 9. modal ---------- */
+.modal { width: min(calc(100% - 24px), 640px); max-height: calc(100vh - 40px); padding: 0; border: 3px solid var(--ink); border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); overflow: auto; }
+.modal::backdrop { background: rgba(27, 27, 27, .55); backdrop-filter: blur(3px); }
+.modal[open] { animation: popin .35s cubic-bezier(.3,1.5,.5,1); }
+@keyframes popin { from { transform: scale(.9) rotate(-2deg); opacity: 0; } }
+.m-top { position: relative; padding: 28px 28px 8px; background: var(--c); border-bottom: 3px solid var(--ink); display: flex; gap: 18px; align-items: center; }
+.m-art { flex: none; width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); overflow: hidden; box-shadow: 3px 3px 0 var(--ink); margin-bottom: 20px; }
+.modal h2 { margin: 0 0 20px; font: 800 clamp(28px, 5vw, 40px)/1 var(--display); letter-spacing: -.02em; }
+.m-body { padding: 22px 28px 26px; }
+.m-body h3 { margin: 18px 0 6px; font: 700 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.m-body p { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.facts div { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 12px; background: var(--white); }
+.facts small { display: block; font: 700 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .65; margin-bottom: 6px; }
+.facts b { font: 700 15px/1.25 var(--sans); }
+.close { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); cursor: pointer; font: 800 20px/1 var(--sans); }
+
+/* ---------- 10. planner ---------- */
+.presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto 32px; }
+.presets .btn small { font-weight: 500; opacity: .75; }
+.planner { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+.slots { display: grid; gap: 14px; }
+.slot { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; transition: opacity .3s; }
+.slot.off { opacity: .5; }
+.slot .t { font: 800 22px/1 var(--display); }
+.slot .t small { display: block; margin-top: 4px; font: 700 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { cursor: pointer; border: 2px solid var(--ink); border-radius: 12px; padding: 9px 12px; background: var(--white); text-align: left; font-size: 14px; line-height: 1.25; }
+.opt span { display: block; font-size: 12px; opacity: .7; margin-top: 2px; }
+.opt[aria-pressed="true"] { background: var(--v); box-shadow: 3px 3px 0 var(--ink); }
+.slot.off .opt { pointer-events: none; }
+.switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 2px solid var(--ink); background: var(--white); cursor: pointer; padding: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); transition: transform .2s; }
+.switch[aria-checked="true"] { background: var(--leaf); }
+.switch[aria-checked="true"]::after { transform: translateX(22px); background: var(--paper); border: 2px solid var(--ink); top: 2px; }
+.receipt { position: sticky; top: calc(var(--nav-h) + 30px); padding: 24px 22px 22px; background: var(--white); }
+.receipt::after { content: ""; position: absolute; left: -3px; right: -3px; bottom: -14px; height: 14px; background: radial-gradient(circle at 10px -2px, transparent 9px, var(--white) 10px) 0 0 / 20px 14px repeat-x; }
+.receipt h3 { margin: 0; font: 800 26px/1 var(--display); text-align: center; }
+.receipt .sub { text-align: center; font-size: 13px; opacity: .7; margin: 6px 0 14px; }
+.receipt ol { list-style: none; margin: 0; padding: 12px 0; border-top: 2px dashed var(--ink); border-bottom: 2px dashed var(--ink); display: grid; gap: 8px; font-size: 14px; }
+.receipt li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; }
+.receipt li b { font-variant-numeric: tabular-nums; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 6px; font: 800 24px/1 var(--display); }
+.total small { font: 500 12px/1.3 var(--sans); opacity: .7; display: block; }
+.mix { display: flex; height: 16px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin: 10px 0 8px; }
+.mix span { height: 100%; background: var(--v); transition: width .4s ease; }
+.mix-key { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; }
+.mix-key span { display: inline-flex; align-items: center; gap: 5px; }
+.mix-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--v); border: 1.5px solid var(--ink); }
+.receipt .actions { display: flex; gap: 10px; margin-top: 16px; }
+.receipt .actions .btn { flex: 1; justify-content: center; padding: 12px; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+.favs { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--ink); font-size: 14px; }
+.favs h4 { margin: 0 0 8px; font: 700 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.favs ul { margin: 0; padding-left: 18px; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); opacity: 0; z-index: 60; background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 999px; font: 700 14px/1 var(--sans); transition: opacity .3s, transform .3s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 11. tips ---------- */
+.tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.tipcard { padding: 22px; transform: rotate(var(--rot, 0deg)); }
+.tipcard .n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: var(--v); font: 800 18px/1 var(--display); margin-bottom: 12px; }
+.tipcard h3 { margin: 0 0 6px; font: 800 22px/1.1 var(--display); }
+.tipcard p { margin: 0; font-size: 15px; }
+.budget { margin-top: 36px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; align-items: center; }
+.budget h3 { margin: 0 0 8px; font: 800 30px/1 var(--display); }
+.tiers { display: grid; gap: 10px; }
+.tier { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center; border: 2px solid var(--ink); border-radius: 14px; padding: 10px 14px; background: var(--white); }
+.tier b { font: 800 22px/1 var(--display); color: var(--tomato); }
+
+/* ---------- 12. about + footer ---------- */
+.about { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; align-items: center; padding: 32px; max-width: 900px; margin: 0 auto; }
+.avatar { width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--ink); background: var(--saffron); box-shadow: 5px 5px 0 var(--ink); display: grid; place-items: center; font: 800 84px/1 var(--display); transform: rotate(-4deg); }
+.about h2 { margin: 0 0 10px; font: 800 clamp(34px, 5vw, 52px)/1 var(--display); letter-spacing: -.03em; }
+.about p { margin: 0 0 12px; }
+.credits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+footer { text-align: center; padding: 30px 20px 140px; font-size: 14px; }
+footer p { margin: 0 0 6px; opacity: .85; }
+
+/* ---------- 13. clock ---------- */
+#clock { position: fixed; right: 24px; bottom: 52px; z-index: 40; width: 168px; height: 168px; opacity: 0; transform: translateY(20px) scale(.9); transition: opacity .4s, transform .4s; pointer-events: none; }
+#clock.on { opacity: 1; transform: none; pointer-events: auto; }
+#clock .face { position: absolute; inset: 0; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+#clock svg.ticks { position: absolute; inset: 0; }
+#clock .lbl12 { position: absolute; font: 800 10px/1 var(--display); color: var(--ink); transform: translate(-50%, -50%); }
+#hand { position: absolute; left: 50%; top: 50%; width: 4px; height: 50px; margin-left: -2px; background: var(--ink); border-radius: 4px; transform-origin: 50% 100%; transform: translateY(-100%) rotate(0deg); transition: transform .25s ease-out; }
+#hand::after { content: ""; position: absolute; top: -12px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--saffron); border: 2px solid var(--ink); }
+#hand.moon::after { background: var(--paper); box-shadow: inset -5px -2px 0 #C9C2E8; }
+#clock .hub { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--tomato); border: 2px solid var(--ink); }
+#clock .digital { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); font: 800 16px/1 var(--display); color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 8px; padding: 3px 6px; }
+#clock button { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; padding: 0; border-radius: 50%; border: 2px solid var(--ink); background: var(--v, var(--white)); cursor: pointer; transition: transform .2s; }
+#clock button:hover, #clock button.active { transform: scale(1.35); box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+#clock button span { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 700 12px/1 var(--sans); background: var(--ink); color: var(--paper); padding: 6px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#clock button:hover span, #clock button:focus-visible span { opacity: 1; }
+#clock .cap { position: absolute; left: 50%; top: -32px; transform: translateX(-50%); white-space: nowrap; font: 700 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 6px 9px; border-radius: 999px; }
+
+/* reveal */
+.pop { opacity: 0; transform: translateY(30px) rotate(var(--rot, 0deg)); transition: opacity .6s ease, transform .7s cubic-bezier(.3,1.4,.5,1); }
+.pop.in { opacity: 1; transform: rotate(var(--rot, 0deg)); }
+.card.pop { --rot: -1.5deg; } .stop.r .card.pop { --rot: 1.5deg; }
+
+/* ---------- 14. responsive ---------- */
+@media (max-width: 1060px) {
+  .nav ul { display: none; }
+  .burger { display: block; }
+  .nav.open ul { display: flex; flex-direction: column; position: absolute; top: calc(100% + 10px); right: 0; left: 0; padding: 12px; background: var(--paper); border: 3px solid var(--ink); border-radius: 24px; box-shadow: 4px 4px 0 var(--ink); }
+  .nav.open ul a { padding: 14px 16px; font-size: 16px; }
+  .fav-pill { margin-left: auto; }
+  .burger { margin-left: 0; }
+  .map-layout, .planner { grid-template-columns: 1fr; }
+  .receipt { position: relative; top: 0; }
+  .hoods, .tips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  :root { --nav-h: 58px; }
+  .nav { top: 8px; padding: 0 8px 0 14px; gap: 8px; }
+  .logo { font-size: 17px; } .logo i { width: 20px; height: 20px; }
+  .fav-pill { padding: 8px 10px; font-size: 13px; }
+  .burger { width: 40px; height: 40px; }
+  .section { padding: 84px 16px; }
+  .hoods, .tips { grid-template-columns: 1fr; }
+  .sticker.s3, .sticker.s4 { display: none; }
+  .card { padding: 24px 20px 20px; }
+  .art { width: 96px; height: 96px; top: -38px; right: -10px; }
+  .chips { padding-right: 72px; }
+  .filters { top: calc(var(--nav-h) + 14px); padding: 8px 10px; gap: 6px; border-radius: 999px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters .grp { flex-wrap: nowrap; flex: none; }
+  .filters .grp + .grp { padding-left: 6px; border-left: 2px dashed var(--ink); }
+  .filters .lbl { display: none; }
+  .fbtn { white-space: nowrap; }
+  .count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .slot { grid-template-columns: 1fr auto; }
+  .slot .opts { grid-column: 1 / -1; grid-row: 2; }
+  .slot .switch { grid-column: 2; grid-row: 1; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts div:last-child { grid-column: 1 / -1; }
+  .m-top { padding: 22px 20px 4px; } .m-body { padding: 18px 20px 22px; }
+  .m-art { width: 84px; height: 84px; }
+  .budget { grid-template-columns: 1fr; padding: 20px; }
+  .about { grid-template-columns: 1fr; text-align: center; padding: 24px; }
+  .avatar { margin: 0 auto; width: 130px; height: 130px; font-size: 60px; }
+  .credits { justify-content: center; }
+  #clock { width: 128px; height: 128px; right: 10px; bottom: 44px; }
+  #hand { height: 32px; }
+  #clock button { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+  #clock .digital { font-size: 13px; top: calc(100% + 8px); }
+  #clock .cap, #clock .lbl12 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sticker { animation: none; }
+  .pop, .pop.in { transition: opacity .3s ease; transform: rotate(var(--rot, 0deg)); }
+  .modal[open] { animation: none; }
+  .pin.hot { animation: none; }
+}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div id="stars" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Madrid 24h</a>
+  <ul id="menu">
+    <li><a href="#map">Map</a></li>
+    <li><a href="#hoods">Neighbourhoods</a></li>
+    <li><a href="#day">The Day</a></li>
+    <li><a href="#plan">Plan your day</a></li>
+    <li><a href="#tips">Tips &amp; Budget</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="fav-pill" href="#plan" aria-label="Your favourites"><span aria-hidden="true">♥</span> <span id="favCount">0</span></a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top" data-bg="#FFD6C9" data-time="7">
+  <div>
+    <span class="kicker">A personal guide by Tea</span>
+    <h1>Madrid<br>in <span class="num">24</span> <span class="hl">hours</span></h1>
+    <p>My favourite day in the city, from the first coffee to the last dance. Explore the map, follow my day, or build your own.</p>
+    <div class="ctas">
+      <a class="btn dark" href="#day">Follow my day ↓</a>
+      <a class="btn yellow" href="#plan">Build your own day</a>
+    </div>
+    <div class="stats" aria-label="At a glance"><span>10 stops</span><span>6 neighbourhoods</span><span>1 very long day</span></div>
+  </div>
+</header>
+
+<main>
+<!-- ================= MAP ================= -->
+<section class="section" id="map" data-bg="#FFE6C2" data-time="7">
+  <div class="head pop">
+    <span class="eyebrow">01 · The map</span>
+    <h2>Where the day happens</h2>
+    <p>Ten stops, all walkable or a few metro stops apart. Follow the dotted line for the order, or tap any pin.</p>
+  </div>
+  <div class="wrap map-layout">
+    <div class="panel map-frame pop">
+      <div class="map-canvas" id="mapCanvas"></div>
+      <p class="map-note">Illustrated map, not to scale. Positions are approximate.</p>
+    </div>
+    <aside class="panel map-side pop" aria-label="Stops in order">
+      <h3>The route</h3>
+      <ol class="map-list" id="mapList"></ol>
+      <div class="legend" id="legend"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= NEIGHBOURHOODS ================= -->
+<section class="section" id="hoods" data-bg="#FFEFCF" data-time="7">
+  <div class="head pop">
+    <span class="eyebrow">02 · Neighbourhoods</span>
+    <h2>Six areas, six moods</h2>
+    <p>Madrid changes completely from one barrio to the next. Here's the vibe of each place on my route.</p>
+  </div>
+  <div class="wrap hoods" id="hoodGrid"></div>
+</section>
+
+<!-- ================= THE DAY ================= -->
+<section id="day" aria-labelledby="day-title">
+  <div class="section day-intro" data-bg="#FFE8B0" data-time="8">
+    <div class="head pop">
+      <span class="eyebrow">03 · The day</span>
+      <h2 id="day-title">My perfect day, hour by hour</h2>
+      <p>Scroll and watch the sky change. Filter by what you're into, and tap any stop for the details.</p>
+    </div>
+  </div>
+  <div class="panel filters" id="filters" role="group" aria-label="Filter the stops">
+    <div class="grp" id="vibeFilters"><span class="lbl">Vibe</span></div>
+    <div class="grp" id="budgetFilters"><span class="lbl">Budget</span></div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="day" id="dayList">
+    <div class="route" aria-hidden="true"></div>
+  </div>
+  <p class="panel empty" id="empty">No stops match these filters. Try another vibe or a bigger budget.</p>
+  <div class="end" id="end" data-bg="#15122E" data-time="30">
+    <div>
+      <p class="time pop" aria-hidden="true">06:00</p>
+      <h2>Home, finally.</h2>
+      <p>Sleep a little. Then wake up and plan your own version of the day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANNER ================= -->
+<section class="section" id="plan" data-bg="#FFE8B0" data-time="31">
+  <div class="head pop">
+    <span class="eyebrow">04 · Next morning</span>
+    <h2>Now build your own day</h2>
+    <p>Switch stops on or off, pick between my favourites, and get your plan with a rough budget. Start from a preset if you like.</p>
+  </div>
+  <div class="presets" id="presets"></div>
+  <div class="wrap planner">
+    <div class="slots" id="slots"></div>
+    <aside class="panel receipt" aria-labelledby="rc-title">
+      <h3 id="rc-title">Your Madrid day</h3>
+      <p class="sub" id="rcSub"></p>
+      <ol id="rcList"></ol>
+      <div class="total"><span>Total<small>rough estimate per person</small></span><span id="rcTotal">€0</span></div>
+      <div class="mix" id="mix" aria-hidden="true"></div>
+      <div class="mix-key" id="mixKey"></div>
+      <div class="actions">
+        <button class="btn yellow" type="button" id="copyBtn">Copy my plan</button>
+        <button class="btn" type="button" id="resetBtn">Reset</button>
+      </div>
+      <div class="favs">
+        <h4>♥ Your favourites</h4>
+        <ul id="favList"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= TIPS & BUDGET ================= -->
+<section class="section" id="tips" data-bg="#FFDCA8" data-time="31">
+  <div class="head pop">
+    <span class="eyebrow">05 · Tips &amp; budget</span>
+    <h2>Things I wish I knew earlier</h2>
+    <p>A few local habits that make a Madrid day so much easier.</p>
+  </div>
+  <div class="wrap tips" id="tipGrid"></div>
+  <div class="wrap panel budget pop">
+    <div>
+      <h3>What does a day cost?</h3>
+      <p>Prices on this site are rough estimates per person, to help you plan. They change, so always check before you go.</p>
+    </div>
+    <div class="tiers" id="tiers"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about" data-bg="#FFD6C9" data-time="31">
+  <div class="panel about pop">
+    <div class="avatar" aria-hidden="true">T</div>
+    <div>
+      <span class="eyebrow">06 · About</span>
+      <h2>Hi, I'm Tea</h2>
+      <p>I'm a student at IE University in Madrid. This guide is my favourite way to spend a full day in the city: good coffee, long lunches, a bit of art, and a night that ends way too late.</p>
+      <p>Every place here is a personal pick, not an ad. If you try my day, tell me which stop was your favourite.</p>
+      <div class="credits">
+        <span class="chip">HTML · CSS · JavaScript</span>
+        <span class="chip">Fonts: Bricolage Grotesque &amp; DM Sans</span>
+        <span class="chip">Illustrations: original SVG</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Madrid in 24 Hours · a personal guide by Tea Cuturilo, 2026.</p>
+  <p>Places are personal favourites. Prices are rough estimates and opening times change, so check before you go.</p>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <div class="m-top" id="mTop">
+    <div>
+      <div class="m-art" id="mArt" aria-hidden="true"></div>
+      <h2 id="mTitle"></h2>
+    </div>
+    <button class="close" type="button" id="mClose" aria-label="Close">×</button>
+  </div>
+  <div class="m-body">
+    <div class="chips" id="mChips" style="padding-right:0"></div>
+    <h3>Why I love it</h3><p id="mWhy"></p>
+    <h3>Good to know</h3><p id="mKnow"></p>
+    <div class="facts" id="mFacts"></div>
+    <div class="card-actions">
+      <button class="btn heart" type="button" id="mFav" aria-pressed="false">♡ Save</button>
+      <button class="btn" type="button" id="mMap">Show on map</button>
+      <button class="btn" type="button" id="mDay">See in my day</button>
+    </div>
+  </div>
+</dialog>
+
+<nav id="clock" aria-label="Jump to a time of day">
+  <span class="cap">Jump to</span>
+  <div class="face"></div>
+  <svg class="ticks" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <div id="hand"></div>
+  <div class="hub"></div>
+  <span class="digital" id="digital" aria-hidden="true">09:30</span>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   1. ILLUSTRATIONS (sticker-style SVG)
+   ========================================================= */
+const K = 'stroke="#1B1B1B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const ART = {
+  coffee: `<svg viewBox="0 0 120 120"><path d="M42 30c-4 6 4 9 0 15M56 28c-4 6 4 9 0 15M70 30c-4 6 4 9 0 15" fill="none" ${K}/>
+    <path d="M30 54h56l-6 38a8 8 0 0 1-8 7H44a8 8 0 0 1-8-7z" fill="#FFFFFF" ${K}/><path d="M86 62h6a9 9 0 0 1 0 18h-8" fill="none" ${K}/>
+    <path d="M33 66h50" fill="none" ${K}/><ellipse cx="58" cy="57" rx="22" ry="3" fill="#A0522D"/></svg>`,
+  boat: `<svg viewBox="0 0 120 120"><circle cx="86" cy="34" r="12" fill="#FFB627" ${K}/>
+    <path d="M28 70c0-18 10-32 18-32s18 14 18 32z" fill="#2BA84A" ${K}/><path d="M46 70v-8" ${K}/>
+    <path d="M0 82h120v38H0z" fill="#5BC0EB"/><path d="M0 82h120" ${K}/>
+    <path d="M40 80h44l-6 12H46z" fill="#E63B2E" ${K}/><path d="M56 80l14-14M70 66l8 2" fill="none" ${K}/>
+    <path d="M18 100c6-4 12 4 18 0M74 104c6-4 12 4 18 0" fill="none" ${K}/></svg>`,
+  market: `<svg viewBox="0 0 120 120"><path d="M22 50h76v50H22z" fill="#FFFFFF" ${K}/>
+    <path d="M18 34h84l-4 18H22z" fill="#E63B2E" ${K}/><path d="M33 34l-3 18M48 34l-2 18M64 34v18M80 34l2 18M95 34l3 18" ${K}/>
+    <path d="M30 76h60" ${K}/><circle cx="40" cy="70" r="6" fill="#D9A441" ${K}/><circle cx="54" cy="70" r="6" fill="#D9A441" ${K}/>
+    <ellipse cx="72" cy="70" rx="7" ry="5" fill="#6B8E23" ${K}/><circle cx="84" cy="70" r="5" fill="#2BA84A" ${K}/>
+    <path d="M44 100V86h12v14M64 86h14v8H64z" fill="#FFB627" ${K}/></svg>`,
+  plate: `<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="36" fill="#FFFFFF" ${K}/><circle cx="60" cy="62" r="24" fill="#FFF3D6" ${K}/>
+    <path d="M46 62c6-10 22-10 28 0" fill="none" ${K}/><circle cx="52" cy="66" r="5" fill="#E63B2E" ${K}/><circle cx="66" cy="68" r="4" fill="#2BA84A" ${K}/>
+    <path d="M60 54c4 2 6 0 8-2" fill="none" ${K}/>
+    <path d="M16 36v18c0 4 6 4 6 0V36M19 54v38" fill="none" ${K}/><path d="M100 36c6 4 6 18 0 22v34" fill="none" ${K}/>
+    <path d="M84 28l10-8" ${K}/><circle cx="92" cy="22" r="7" fill="#FFE34D" ${K}/></svg>`,
+  bags: `<svg viewBox="0 0 120 120"><path d="M46 44c0-12 18-12 18 0" fill="none" ${K}/><path d="M30 44h50l4 54H26z" fill="#FF8FAB" ${K}/>
+    <path d="M74 56c0-10 16-10 16 0" fill="none" ${K}/><path d="M62 56h40l3 42H60z" fill="#FFB627" ${K}/>
+    <path d="M38 60h34" ${K}/><path d="M74 74l8 8 12-14" fill="none" ${K}/></svg>`,
+  art: `<svg viewBox="0 0 120 120"><rect x="22" y="24" width="76" height="68" rx="3" fill="#D9A441" ${K}/><rect x="31" y="33" width="58" height="50" fill="#FFF8EC" ${K}/>
+    <circle cx="48" cy="50" r="8" fill="#E63B2E" ${K}/><path d="M34 80l20-18 12 10 10-8 13 16z" fill="#5BC0EB" ${K}/>
+    <path d="M60 92v10M50 104h20" ${K}/></svg>`,
+  gate: `<svg viewBox="0 0 120 120"><path d="M14 98V48h92v50z" fill="#F2E3C6" ${K}/><path d="M10 48h100l-6-12H16z" fill="#E9D2A6" ${K}/>
+    <path d="M52 98V72a8 8 0 0 1 16 0v26" fill="#5BC0EB" ${K}/><path d="M26 98V78a6 6 0 0 1 12 0v20M82 98V78a6 6 0 0 1 12 0v20" fill="#5BC0EB" ${K}/>
+    <path d="M44 36l16-14 16 14" fill="#E9D2A6" ${K}/><path d="M14 58h92" ${K}/><path d="M6 98h108" ${K}/></svg>`,
+  pasta: `<svg viewBox="0 0 120 120"><path d="M22 60h76a38 38 0 0 1-76 0z" fill="#FFFFFF" ${K}/>
+    <path d="M34 58c4-10 10-2 14-10s10 2 14-8 10 2 14-6 8 4 10 10" fill="#FFD36B" ${K}/>
+    <circle cx="56" cy="50" r="5" fill="#E63B2E" ${K}/><circle cx="72" cy="52" r="4" fill="#E63B2E" ${K}/>
+    <path d="M46 46l4-4M66 40l2 4" ${K}/><path d="M84 18l-10 36M92 20l-12 36" fill="none" ${K}/>
+    <path d="M40 104h40" ${K}/></svg>`,
+  cocktail: `<svg viewBox="0 0 120 120"><path d="M0 94h120v26H0z" fill="#2A2050"/><path d="M8 94V74h12v20M24 94V64h14v30M88 94V70h12v24M102 94V80h10v14" fill="#3D2F78" ${K}/>
+    <path d="M36 30h48L60 60z" fill="#FF8FAB" ${K}/><path d="M60 60v28M46 92h28" ${K}/>
+    <circle cx="80" cy="26" r="8" fill="#FFE34D" ${K}/><path d="M70 22l-14 20" ${K}/><circle cx="52" cy="40" r="3" fill="#2BA84A" ${K}/></svg>`,
+  disco: `<svg viewBox="0 0 120 120"><path d="M60 8v20" ${K}/><circle cx="60" cy="62" r="32" fill="#C9D3E0" ${K}/>
+    <path d="M30 52h60M28 66h64M34 80h52M48 32c-6 18-6 44 0 60M72 32c6 18 6 44 0 60M60 30v64" fill="none" stroke="#1B1B1B" stroke-width="2"/>
+    <path d="M42 44h8v8h-8zM66 70h8v8h-8z" fill="#FFFFFF"/><path d="M92 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFE34D" ${K}/>
+    <path d="M22 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FF8FAB" ${K}/></svg>`,
+  sun: `<svg viewBox="0 0 120 120"><g ${K}><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22L88 32M32 88L22 98" fill="none"/>
+    <circle cx="60" cy="60" r="28" fill="#FFB627"/></g><path d="M50 58c2 3 6 3 8 0M62 58c2 3 6 3 8 0M50 70c6 6 14 6 20 0" fill="none" ${K}/></svg>`,
+  churro: `<svg viewBox="0 0 120 120"><path d="M28 92c10-30 34-52 62-60l6 10c-26 8-46 28-56 56z" fill="#E0A458" ${K}/>
+    <path d="M44 70l8 6M56 56l8 6M70 46l6 8" fill="none" ${K}/><path d="M60 88a16 12 0 0 0 32 0z" fill="#6B3E26" ${K}/></svg>`,
+  fan: `<svg viewBox="0 0 120 120"><path d="M60 96L18 44a60 60 0 0 1 84 0z" fill="#E63B2E" ${K}/>
+    <path d="M60 96L32 36M60 96L46 30M60 96V28M60 96l14-66M60 96l28-60" fill="none" ${K}/><circle cx="60" cy="96" r="6" fill="#FFB627" ${K}/></svg>`,
+  bear: `<svg viewBox="0 0 120 120"><path d="M60 14c-14 20-28 40-28 58a28 28 0 0 0 56 0c0-18-14-38-28-58z" fill="#2BA84A" ${K}/>
+    <circle cx="44" cy="62" r="4" fill="#E63B2E" ${K}/><circle cx="72" cy="52" r="4" fill="#E63B2E" ${K}/><circle cx="66" cy="78" r="4" fill="#E63B2E" ${K}/>
+    <path d="M60 98v12" ${K}/></svg>`
+};
+
+/* =========================================================
+   2. DATA — edit the guide here
+   ========================================================= */
+const VIBES = {
+  food:      { label: "Food",      v: "var(--food)" },
+  culture:   { label: "Culture",   v: "var(--culture)" },
+  chill:     { label: "Chill",     v: "var(--chill)" },
+  shopping:  { label: "Shopping",  v: "var(--shopping)" },
+  nightlife: { label: "Nightlife", v: "var(--nightlife)" }
+};
+const EUR = n => "€".repeat(n);
+
+const STOPS = [
+  { time: "09:30", h: 9.5, bg: "#FFE8B0", c: "#FFB627", art: "coffee", what: "Breakfast", vibe: "food", budget: 1, hood: "salesas",
+    area: "Salesas", name: "En Bruto", alt: "or Cappuccino, if you want a classic", metro: "Chueca (L5) / Alonso Martínez", map: [318, 196],
+    text: "Specialty coffee, fresh bread and a calm courtyard. The perfect slow start before the city wakes up.",
+    tip: "Get a flat white and something warm from the bakery.",
+    why: "It's my calm before the storm: good coffee, good bread and absolutely no rush. If I'm closer to the Puerta de Alcalá, Cappuccino is my classic plan B.",
+    know: "Specialty coffee and a bakery under one roof. It also runs cooking classes if you ever want to come back.", spend: "≈ €10" },
+  { time: "11:30", h: 11.5, bg: "#C8ECFF", c: "#2BA84A", art: "boat", what: "Walk", vibe: "chill", budget: 1, hood: "retiro",
+    area: "Retiro", name: "El Retiro", alt: "Madrid's big green living room", metro: "Retiro (L2)", map: [512, 392],
+    text: "Wander under the trees, past the musicians and the people-watching, all the way to the big lake.",
+    tip: "Rent a rowing boat on the lake. It's silly and it's the best.",
+    why: "Whenever Madrid gets too loud, Retiro fixes it. It's huge, green and always full of life, from street musicians to people reading on the grass.",
+    know: "Free to enter. The rowing boats on the big lake (Estanque Grande) cost a few euros.", spend: "Free · boat ≈ €6" },
+  { time: "13:00", h: 13, bg: "#A9DEFF", c: "#E63B2E", art: "market", what: "Snack", vibe: "food", budget: 2, hood: "sol",
+    area: "Sol", name: "Mercado de San Miguel", alt: "a glass-and-iron market full of tapas", metro: "Sol (L1, L2, L3)", map: [168, 352],
+    text: "A beautiful old market packed with little stalls. Walk around, point at things, eat a bit of everything.",
+    tip: "Don't sit down at one place. Graze: a croqueta here, an olive there.",
+    why: "It's one of the prettiest buildings in the centre and the easiest way to try lots of Spanish food in one go.",
+    know: "The iron-and-glass market building dates from 1916. It gets very busy at weekends.", spend: "≈ €20" },
+  { time: "14:30", h: 14.5, bg: "#8FD3FF", c: "#FFE34D", art: "plate", what: "Lunch", vibe: "food", budget: 2, hood: "salamanca",
+    area: "Salamanca", name: "La Vanduca", alt: "Mediterranean food with a Málaga accent", metro: "Retiro (L2)", map: [458, 262],
+    text: "Relaxed lunch in Salamanca with fresh Mediterranean dishes. Long Spanish lunches are a rule, not a suggestion.",
+    tip: "Grab a table on the terrace if the sun is out.",
+    why: "It feels fancy without being stiff, and it's the perfect fuel before an afternoon of walking.",
+    know: "Mediterranean cooking with Málaga roots, on Calle de Columela, close to the Puerta de Alcalá.", spend: "≈ €30–50" },
+  { time: "16:30", h: 16.5, bg: "#FFD27A", c: "#FF8FAB", art: "bags", what: "Shopping", vibe: "shopping", budget: 3, hood: "salamanca",
+    area: "Serrano · Goya", name: "Serrano, Goya & El Corte Inglés", alt: "the shopping triangle", metro: "Serrano (L4) / Goya (L2, L4)", map: [494, 176],
+    text: "Window-shop down Serrano, cross to Goya, and finish at El Corte Inglés for everything you forgot you needed.",
+    tip: "Wear comfy shoes. This part of the day has a lot of walking.",
+    why: "It's my favourite walk for window-shopping: big brands on Serrano, more everyday shops on Goya.",
+    know: "Serrano is Madrid's main fashion street. El Corte Inglés is Spain's classic department store.", spend: "You decide" },
+  { time: "18:00", h: 18, bg: "#FFB36B", c: "#5BC0EB", art: "art", what: "Culture", vibe: "culture", budget: 2, hood: "arte",
+    area: "Paseo del Arte", name: "El Prado or Reina Sofía", alt: "Velázquez or Picasso?", metro: "Banco de España (L2) / Estación del Arte (L1)", map: [404, 404],
+    text: "See Las Meninas at the Prado, or Guernica at the Reina Sofía. Pick one and don't try to see everything.",
+    tip: "Choose 3 or 4 paintings you really want to see, and go straight to them.",
+    why: "You can't do a Madrid day without some art. The Prado is the classics, the Reina Sofía is modern, and both are unforgettable.",
+    know: "Both museums have free-entry hours late in the day, and students often get discounts. Bring your ID and check the official websites.", spend: "≈ €12–15 · often free" },
+  { time: "19:30", h: 19.5, bg: "#FF8C6B", c: "#F2E3C6", art: "gate", what: "Coffee break", vibe: "chill", budget: 2, hood: "retiro",
+    area: "Puerta de Alcalá", name: "Cappuccino", alt: "right next to the Puerta de Alcalá", metro: "Retiro (L2)", map: [436, 304],
+    text: "A coffee (or a hot chocolate) with a view of Madrid's most famous gate, just as the sun goes down.",
+    tip: "Sit outside and watch the gate light up.",
+    why: "Golden hour at the Puerta de Alcalá is the most 'I live in Madrid' feeling there is.",
+    know: "On Plaza de la Independencia, facing the gate, which was built in 1778 for King Carlos III.", spend: "≈ €8" },
+  { time: "21:30", h: 21.5, bg: "#B56CB0", c: "#FFD36B", art: "pasta", what: "Dinner", vibe: "food", budget: 3, hood: "salamanca",
+    area: "Salamanca · Salesas", name: "Numa Pompilio or Casa Salesas", alt: "dinner, Madrid style: late", metro: "Velázquez (L4) / Alonso Martínez", map: [540, 246],
+    text: "Italian under the plants at Numa Pompilio, or the lively, always-full Casa Salesas. Either way, dinner before 21:00 doesn't count in Madrid.",
+    tip: "Both get busy. Book a table a few days ahead.",
+    why: "Numa is for a beautiful, slow dinner; Casa Salesas is for when I want more buzz and music.",
+    know: "Numa Pompilio is an Italian restaurant on Calle Velázquez, known for its terrace. Casa Salesas is on Calle Fernando VI and is famously hard to book.", spend: "≈ €40–60" },
+  { time: "23:00", h: 23, bg: "#3B2B6B", c: "#FF8FAB", art: "cocktail", what: "Drinks", vibe: "nightlife", budget: 2, hood: "granvia",
+    area: "Recoletos · Gran Vía", name: "Harrison 1933 or a Gran Vía rooftop", alt: "cocktails or city lights", metro: "Colón (L4) / Gran Vía (L1, L5)", map: [398, 232],
+    text: "Prohibition-style cocktails at Harrison 1933, or a drink on a rooftop with the whole of Gran Vía glowing below you.",
+    tip: "Rooftop if it's warm, Harrison if it's cold.",
+    why: "It's the bridge between dinner and the night: one good drink and a view.",
+    know: "Harrison 1933 is named after the 1933 law that ended alcohol prohibition in the USA.", spend: "≈ €15" },
+  { time: "01:00", h: 25, bg: "#1C1640", c: "#C9D3E0", art: "disco", what: "Dancing", vibe: "nightlife", budget: 2, hood: "salamanca",
+    area: "Serrano", name: "Serrano 41", alt: "the night is still young", metro: "Serrano (L4)", map: [472, 214],
+    text: "Dance until the city sleeps, which in Madrid is very, very late.",
+    tip: "Madrid nights start late. Arriving at 1 a.m. is early.",
+    why: "Because a Madrid day isn't over until you've danced.",
+    know: "Dress up a little and bring your ID.", spend: "≈ €20" }
+];
+
+const HOODS = [
+  { id: "salesas", name: "Salesas & Chueca", hc: "#FF8FAB", art: "coffee", rot: "-1deg", vibe: "Cute streets, cool cafés, independent shops.", best: "Brunch, coffee, boutiques" },
+  { id: "sol", name: "Sol & Centro", hc: "#E63B2E", art: "market", rot: "1deg", vibe: "The busy, historic heart of the city.", best: "Markets, landmarks, people-watching" },
+  { id: "retiro", name: "Retiro", hc: "#2BA84A", art: "boat", rot: "-1.5deg", vibe: "Green, open and calm. Madrid breathing out.", best: "Walks, picnics, sunsets" },
+  { id: "salamanca", name: "Salamanca", hc: "#FFB627", art: "bags", rot: "1.5deg", vibe: "Elegant avenues, big brands and long lunches.", best: "Shopping, dinner, nights out" },
+  { id: "arte", name: "Paseo del Arte", hc: "#5BC0EB", art: "art", rot: "-1deg", vibe: "Three famous museums along one boulevard.", best: "Art, architecture, rainy days" },
+  { id: "granvia", name: "Gran Vía", hc: "#7B5CD6", art: "cocktail", rot: "1deg", vibe: "Bright lights, theatres and rooftops.", best: "Evenings, views, musicals" }
+];
+
+const PLAN = [
+  { stop: 0, slot: "Breakfast", opts: [{ n: "En Bruto", d: "specialty coffee", eur: 10 }, { n: "Cappuccino", d: "the classic", eur: 10 }] },
+  { stop: 1, slot: "Morning walk", opts: [{ n: "El Retiro + boat", d: "rowing on the lake", eur: 6 }, { n: "El Retiro, just walking", d: "free", eur: 0 }] },
+  { stop: 2, slot: "Snack", opts: [{ n: "Mercado de San Miguel", d: "tapas stalls", eur: 20 }] },
+  { stop: 3, slot: "Lunch", opts: [{ n: "La Vanduca", d: "Mediterranean", eur: 40 }] },
+  { stop: 4, slot: "Shopping", opts: [{ n: "Serrano, Goya & El Corte Inglés", d: "+ whatever you buy", eur: 0 }] },
+  { stop: 5, slot: "Culture", opts: [{ n: "Museo del Prado", d: "Las Meninas", eur: 15 }, { n: "Reina Sofía", d: "Guernica", eur: 12 }] },
+  { stop: 6, slot: "Sunset coffee", opts: [{ n: "Cappuccino", d: "Puerta de Alcalá", eur: 8 }] },
+  { stop: 7, slot: "Dinner", opts: [{ n: "Numa Pompilio", d: "Italian, terrace", eur: 60 }, { n: "Casa Salesas", d: "buzzy, music", eur: 45 }] },
+  { stop: 8, slot: "Drinks", opts: [{ n: "Harrison 1933", d: "cocktail bar", eur: 15 }, { n: "Gran Vía rooftop", d: "city lights", eur: 15 }] },
+  { stop: 9, slot: "Night out", opts: [{ n: "Serrano 41", d: "dancing", eur: 20 }] }
+];
+const PRESETS = {
+  student: { label: "Student budget", on: [1, 1, 1, 0, 1, 1, 1, 0, 1, 0], pick: [0, 1, 0, 0, 0, 1, 0, 1, 1, 0] },
+  classic: { label: "Classic day",    on: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], pick: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0] },
+  treat:   { label: "Treat yourself", on: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], pick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }
+};
+
+const TIPS = [
+  { t: "Eat late, like a local", d: "Lunch is around 14:00–16:00 and dinner usually starts after 21:00. Arrive at 19:00 and you'll eat alone.", v: "var(--food)" },
+  { t: "Walk everything you can", d: "Most stops on this route are a 10–30 minute walk apart. The metro is great for the longer jumps.", v: "var(--chill)" },
+  { t: "Book dinner ahead", d: "Popular places fill up, especially on weekends. Reserve a few days before.", v: "var(--shopping)" },
+  { t: "Use museum free hours", d: "The big museums have free-entry slots late in the day. Check the official websites for current times.", v: "var(--culture)" },
+  { t: "Some small shops close mid-afternoon", d: "Smaller family shops often close for a few hours after lunch. Big stores stay open.", v: "var(--food)" },
+  { t: "Nights start (very) late", d: "Bars fill up after 23:00 and clubs after 1:00. Pace yourself.", v: "var(--nightlife)" }
+];
+
+/* =========================================================
+   3. HELPERS + STATE
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const make = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const goTo = (el, block = "start") => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
+const favs = new Set();
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+const vibeChip = k => `<span class="chip" style="--v:${VIBES[k].v}"><i></i>${VIBES[k].label}</span>`;
+
+/* =========================================================
+   4. BUILD: MAP
+   ========================================================= */
+const K2 = 'stroke="#1B1B1B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+function road(d, w = 16, label = "", lx = 0, ly = 0, rot = 0) {
+  return `<path d="${d}" fill="none" stroke="#1B1B1B" stroke-width="${w + 6}" stroke-linecap="round"/>` +
+         `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${w}" stroke-linecap="round"/>` +
+         (label ? `<text x="${lx}" y="${ly}" transform="rotate(${rot} ${lx} ${ly})" font-family="DM Sans, sans-serif" font-weight="700" font-size="12" letter-spacing="1" fill="#1B1B1B" text-anchor="middle">${label}</text>` : "");
+}
+const route = STOPS.map(s => s.map.join(" ")).join(" L ");
+$("#mapCanvas").innerHTML =
+  `<svg viewBox="0 0 640 520" aria-hidden="true">
+    <defs><pattern id="blocks" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#FFF3DD"/><rect x="4" y="4" width="26" height="26" rx="4" fill="#FCE6C0"/></pattern></defs>
+    <rect width="640" height="520" fill="url(#blocks)"/>
+    <text x="575" y="120" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#1B1B1B" opacity=".22" text-anchor="middle">SALAMANCA</text>
+    <text x="250" y="150" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="20" fill="#1B1B1B" opacity=".22" text-anchor="middle">CHUECA · SALESAS</text>
+    <text x="140" y="430" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#1B1B1B" opacity=".22" text-anchor="middle">SOL · CENTRO</text>
+    <text x="310" y="478" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#1B1B1B" opacity=".22" text-anchor="middle">PASEO DEL ARTE</text>
+    <rect x="440" y="300" width="150" height="196" rx="34" fill="#8ED081" ${K2}/>
+    <ellipse cx="498" cy="372" rx="30" ry="20" fill="#5BC0EB" ${K2}/>
+    <circle cx="560" cy="330" r="9" fill="#2BA84A" ${K2}/><circle cx="470" cy="450" r="10" fill="#2BA84A" ${K2}/><circle cx="560" cy="460" r="8" fill="#2BA84A" ${K2}/>
+    <text x="515" y="430" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#1B1B1B" text-anchor="middle">El Retiro</text>
+    ${road("M400 40 L400 510", 18, "PASEO DE RECOLETOS · DEL PRADO", 386, 118, -90)}
+    ${road("M120 290 Q260 250 400 240", 14, "GRAN VÍA", 250, 254, -9)}
+    ${road("M168 352 Q300 320 400 300 L436 296", 12, "ALCALÁ", 270, 330, -11)}
+    ${road("M480 40 L480 296", 12, "SERRANO", 492, 70, 90)}
+    ${road("M400 168 L630 168", 12, "GOYA", 600, 160, 0)}
+    ${road("M540 168 L540 296", 10)}
+    <rect x="424" y="286" width="26" height="18" rx="3" fill="#F2E3C6" ${K2}/>
+    <path d="M${route}" fill="none" stroke="#E63B2E" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(596 470)"><circle r="22" fill="#FFF8EC" ${K2}/><path d="M0 -14 L7 6 L0 2 L-7 6Z" fill="#E63B2E" ${K2}/><text y="-28" font-family="DM Sans" font-weight="700" font-size="12" text-anchor="middle" fill="#1B1B1B">N</text></g>
+  </svg>`;
+const canvas = $("#mapCanvas"), pins = [];
+STOPS.forEach((s, i) => {
+  const p = make("button", "pin", `<b>${i + 1}</b>`);
+  p.type = "button"; p.style.setProperty("--v", VIBES[s.vibe].v);
+  p.style.left = (s.map[0] / 640 * 100) + "%"; p.style.top = (s.map[1] / 520 * 100) + "%";
+  p.setAttribute("aria-label", `${i + 1}. ${s.name}, ${s.time}. Open details`);
+  p.addEventListener("click", () => openModal(i));
+  canvas.appendChild(p); pins.push(p);
+  const li = make("li", "", `<button type="button" style="--v:${VIBES[s.vibe].v}"><b>${i + 1}</b><span>${s.name}<small>${s.time} · ${s.area}</small></span></button>`);
+  li.querySelector("button").addEventListener("click", () => openModal(i));
+  $("#mapList").appendChild(li);
+});
+$("#legend").innerHTML = Object.keys(VIBES).map(vibeChip).join("");
+
+/* =========================================================
+   5. BUILD: NEIGHBOURHOODS
+   ========================================================= */
+HOODS.forEach(h => {
+  const mine = STOPS.map((s, i) => s.hood === h.id ? i : -1).filter(i => i >= 0);
+  const card = make("article", "panel hood pop");
+  card.style.setProperty("--hc", h.hc); card.style.setProperty("--rot", h.rot);
+  card.innerHTML = `<div class="band" aria-hidden="true">${ART[h.art]}</div><h3>${h.name}</h3><p class="vibe">${h.vibe}</p>` +
+    `<dl><dt>Best for</dt><dd>${h.best}</dd></dl>` +
+    `<div class="mine">${mine.map(i => `<button class="chip" type="button" data-i="${i}">${STOPS[i].time} · ${STOPS[i].name.split(" or ")[0].split(",")[0]}</button>`).join("")}</div>`;
+  card.querySelectorAll("button").forEach(b => b.addEventListener("click", () => openModal(+b.dataset.i)));
+  $("#hoodGrid").appendChild(card);
+});
+
+/* =========================================================
+   6. BUILD: THE DAY + FILTERS
+   ========================================================= */
+const dayList = $("#dayList"), stopEls = [];
+STOPS.forEach((s, i) => {
+  const sec = make("section", `stop ${i % 2 ? "r" : "l"}`);
+  sec.id = "stop-" + (i + 1); sec.dataset.bg = s.bg; sec.dataset.time = s.h;
+  sec.setAttribute("aria-labelledby", sec.id + "-t");
+  sec.style.setProperty("--c", s.c); sec.style.setProperty("--v", VIBES[s.vibe].v);
+  sec.innerHTML =
+    `<p class="time pop" aria-hidden="true">${s.time}</p>` +
+    `<article class="panel card pop">` +
+      `<div class="art" aria-hidden="true">${ART[s.art]}</div>` +
+      `<div class="chips"><span class="chip what">${s.what}</span><span class="chip">${s.area}</span><span class="chip" aria-label="Budget ${s.budget} of 3">${EUR(s.budget)}</span></div>` +
+      `<h3 id="${sec.id}-t">${s.name}<small>${s.alt}</small></h3>` +
+      `<p>${s.text}</p>` +
+      `<p class="tip"><b>Tea's tip:</b> <span>${s.tip}</span></p>` +
+      `<div class="card-actions"><button class="btn dark" type="button" data-more>More info</button>` +
+      `<button class="btn heart" type="button" data-fav aria-pressed="false" aria-label="Save ${s.name} to favourites">♡</button></div>` +
+    `</article>`;
+  sec.querySelector("[data-more]").addEventListener("click", () => openModal(i));
+  sec.querySelector("[data-fav]").addEventListener("click", () => toggleFav(i));
+  dayList.appendChild(sec); stopEls.push(sec);
+});
+
+const filt = { vibe: "all", budget: 3 };
+const vf = $("#vibeFilters"), bf = $("#budgetFilters");
+[["all", "All", "var(--paper)"], ...Object.entries(VIBES).map(([k, o]) => [k, o.label, o.v])].forEach(([k, label, v]) => {
+  const b = make("button", "fbtn", (k === "all" ? "" : "<i></i>") + label);
+  b.type = "button"; b.style.setProperty("--v", v); b.dataset.k = k; b.setAttribute("aria-pressed", k === "all");
+  b.addEventListener("click", () => { filt.vibe = k; vf.querySelectorAll(".fbtn").forEach(x => x.setAttribute("aria-pressed", x === b)); applyFilters(); });
+  vf.appendChild(b);
+});
+[[1, "€"], [2, "up to €€"], [3, "Any"]].forEach(([k, label]) => {
+  const b = make("button", "fbtn", label);
+  b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", k === 3);
+  b.addEventListener("click", () => { filt.budget = k; bf.querySelectorAll(".fbtn").forEach(x => x.setAttribute("aria-pressed", x === b)); applyFilters(); });
+  bf.appendChild(b);
+});
+function applyFilters() {
+  let n = 0;
+  STOPS.forEach((s, i) => {
+    const ok = (filt.vibe === "all" || s.vibe === filt.vibe) && s.budget <= filt.budget;
+    stopEls[i].classList.toggle("dim", !ok);
+    stopEls[i].setAttribute("aria-hidden", ok ? "false" : "true");
+    pins[i].style.opacity = ok ? 1 : .3;
+    if (ok) n++;
+  });
+  $("#count").textContent = `Showing ${n} of ${STOPS.length} stops`;
+  $("#empty").style.display = n ? "none" : "block";
+}
+applyFilters();
+
+/* =========================================================
+   7. MODAL
+   ========================================================= */
+const modal = $("#modal");
+let current = 0;
+function openModal(i) {
+  const s = STOPS[i]; current = i;
+  $("#mTop").style.setProperty("--c", s.c);
+  $("#mArt").innerHTML = ART[s.art];
+  $("#mTitle").innerHTML = `${s.name}<small>${s.time} · ${s.alt}</small>`;
+  $("#mChips").innerHTML = `${vibeChip(s.vibe)}<span class="chip">${s.area}</span><span class="chip">${EUR(s.budget)}</span>`;
+  $("#mWhy").textContent = s.why;
+  $("#mKnow").textContent = s.know;
+  $("#mFacts").innerHTML = `<div><small>Time</small><b>${s.time}</b></div><div><small>Metro</small><b>${s.metro}</b></div><div><small>Spend</small><b>${s.spend}</b></div>`;
+  syncFavBtn();
+  if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
+}
+function closeModal() { if (modal.open) modal.close(); }
+$("#mClose").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+$("#mFav").addEventListener("click", () => toggleFav(current));
+$("#mMap").addEventListener("click", () => {
+  closeModal(); goTo($("#map"));
+  pins.forEach(p => p.classList.remove("hot")); pins[current].classList.add("hot");
+  setTimeout(() => pins[current].classList.remove("hot"), 3200);
+});
+$("#mDay").addEventListener("click", () => { closeModal(); goTo(stopEls[current], "center"); });
+
+/* =========================================================
+   8. FAVOURITES
+   ========================================================= */
+function toggleFav(i) {
+  favs.has(i) ? favs.delete(i) : favs.add(i);
+  toast(favs.has(i) ? `♥ Saved ${STOPS[i].name.split(" or ")[0]}` : "Removed from favourites");
+  renderFavs();
+}
+function syncFavBtn() {
+  const on = favs.has(current), b = $("#mFav");
+  b.setAttribute("aria-pressed", on); b.textContent = on ? "♥ Saved" : "♡ Save";
+}
+function renderFavs() {
+  $("#favCount").textContent = favs.size;
+  stopEls.forEach((el, i) => { const b = el.querySelector("[data-fav]"); b.setAttribute("aria-pressed", favs.has(i)); b.textContent = favs.has(i) ? "♥" : "♡"; });
+  $("#favList").innerHTML = favs.size ? [...favs].sort((a, b) => a - b).map(i => `<li>${STOPS[i].time} · ${STOPS[i].name}</li>`).join("") : "<li>Tap ♡ on any stop to save it here.</li>";
+  syncFavBtn();
+}
+renderFavs();
+
+/* =========================================================
+   9. PLANNER
+   ========================================================= */
+const state = { on: PLAN.map(() => true), pick: PLAN.map(() => 0) };
+const slotsEl = $("#slots"), slotEls = [];
+PLAN.forEach((p, i) => {
+  const s = STOPS[p.stop];
+  const row = make("div", "panel slot");
+  row.style.setProperty("--v", VIBES[s.vibe].v);
+  row.innerHTML = `<div class="t">${s.time}<small>${p.slot}</small></div>` +
+    `<div class="opts">${p.opts.map((o, k) => `<button class="opt" type="button" data-k="${k}" aria-pressed="${k === 0}">${o.n}<span>${o.d}${o.eur ? " · ≈ €" + o.eur : ""}</span></button>`).join("")}</div>` +
+    `<button class="switch" type="button" role="switch" aria-checked="true" aria-label="Include ${p.slot}"></button>`;
+  row.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => { state.pick[i] = +b.dataset.k; renderPlan(); }));
+  row.querySelector(".switch").addEventListener("click", () => { state.on[i] = !state.on[i]; renderPlan(); });
+  slotsEl.appendChild(row); slotEls.push(row);
+});
+const total = st => PLAN.reduce((sum, p, i) => sum + (st.on[i] ? p.opts[st.pick[i]].eur : 0), 0);
+Object.entries(PRESETS).forEach(([k, pr]) => {
+  const b = make("button", "btn" + (k === "classic" ? " yellow" : ""), `${pr.label} <small>≈ €${total(pr)}</small>`);
+  b.type = "button";
+  b.addEventListener("click", () => { state.on = pr.on.map(Boolean); state.pick = [...pr.pick]; renderPlan(); toast(`${pr.label} loaded`); });
+  $("#presets").appendChild(b);
+});
+function renderPlan() {
+  slotEls.forEach((row, i) => {
+    row.classList.toggle("off", !state.on[i]);
+    row.querySelector(".switch").setAttribute("aria-checked", state.on[i]);
+    row.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === state.pick[i]));
+  });
+  const chosen = PLAN.map((p, i) => ({ p, i, o: p.opts[state.pick[i]], s: STOPS[p.stop] })).filter(x => state.on[x.i]);
+  $("#rcList").innerHTML = chosen.length ? chosen.map(x => `<li><b>${x.s.time}</b><span>${x.o.n}</span><span>${x.o.eur ? "€" + x.o.eur : "free"}</span></li>`).join("") : "<li><span></span><span>Nothing planned yet. Switch on a stop!</span></li>";
+  $("#rcTotal").textContent = "≈ €" + total(state);
+  $("#rcSub").textContent = `${chosen.length} stop${chosen.length === 1 ? "" : "s"} · ${chosen.length ? chosen[0].s.time + " to " + chosen[chosen.length - 1].s.time : "—"}`;
+  const counts = {}; chosen.forEach(x => counts[x.s.vibe] = (counts[x.s.vibe] || 0) + 1);
+  $("#mix").innerHTML = Object.keys(VIBES).filter(k => counts[k]).map(k => `<span style="--v:${VIBES[k].v};width:${counts[k] / chosen.length * 100}%"></span>`).join("");
+  $("#mixKey").innerHTML = Object.keys(VIBES).filter(k => counts[k]).map(k => `<span style="--v:${VIBES[k].v}"><i></i>${VIBES[k].label} ${Math.round(counts[k] / chosen.length * 100)}%</span>`).join("");
+}
+renderPlan();
+$("#resetBtn").addEventListener("click", () => { state.on = PLAN.map(() => true); state.pick = PLAN.map(() => 0); renderPlan(); toast("Plan reset"); });
+$("#copyBtn").addEventListener("click", async () => {
+  const lines = PLAN.map((p, i) => state.on[i] ? `${STOPS[p.stop].time}  ${p.opts[state.pick[i]].n}` : null).filter(Boolean);
+  const txt = `My Madrid day\n\n${lines.join("\n")}\n\nRough budget: ≈ €${total(state)} per person\nMade with Madrid in 24 Hours`;
+  try { await navigator.clipboard.writeText(txt); toast("Plan copied!"); } catch { toast("Couldn't copy, try again"); }
+});
+
+/* =========================================================
+   10. TIPS + BUDGET TIERS
+   ========================================================= */
+TIPS.forEach((t, i) => {
+  const c = make("article", "panel tipcard pop", `<span class="n" aria-hidden="true">${i + 1}</span><h3>${t.t}</h3><p>${t.d}</p>`);
+  c.style.setProperty("--v", t.v); c.style.setProperty("--rot", (i % 2 ? 1 : -1) + "deg");
+  $("#tipGrid").appendChild(c);
+});
+$("#tiers").innerHTML = Object.values(PRESETS).map(pr => `<div class="tier"><b>≈ €${total(pr)}</b><span><strong>${pr.label}</strong><br><small>${pr.on.filter(Boolean).length} stops, without shopping</small></span></div>`).join("");
+
+/* =========================================================
+   11. HERO STICKERS + NAV
+   ========================================================= */
+const hero = $(".hero");
+[["s1", "sun"], ["s2", "churro"], ["s3", "fan"], ["s4", "bear"]].forEach(([c, a]) => { const d = make("div", "sticker " + c, ART[a]); d.setAttribute("aria-hidden", "true"); hero.appendChild(d); });
+const nav = $("#nav"), burger = $("#burger");
+burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Close menu" : "Open menu"); });
+nav.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }));
+const navLinks = [...nav.querySelectorAll("#menu a")];
+
+/* =========================================================
+   12. CLOCK
+   ========================================================= */
+const clock = $("#clock"), ticks = $("#clock .ticks");
+let tk = "";
+for (let i = 0; i < 24; i++) {
+  const a = i / 24 * Math.PI * 2, r1 = i % 6 ? 43 : 39;
+  tk += `<line x1="${50 + r1 * Math.sin(a)}" y1="${50 - r1 * Math.cos(a)}" x2="${50 + 46 * Math.sin(a)}" y2="${50 - 46 * Math.cos(a)}" stroke="#1B1B1B" stroke-width="${i % 6 ? 1 : 2}" stroke-linecap="round"/>`;
+}
+ticks.innerHTML = tk;
+[["0", 50, 22], ["6", 78, 50], ["12", 50, 78], ["18", 22, 50]].forEach(([l, x, y]) => { const s = make("span", "lbl12", l); s.style.left = x + "%"; s.style.top = y + "%"; s.setAttribute("aria-hidden", "true"); clock.appendChild(s); });
+const dots = STOPS.map((s, i) => {
+  const a = (s.h % 24) / 24 * Math.PI * 2;
+  const b = make("button", "", `<span>${s.time} · ${s.what}</span>`);
+  b.type = "button"; b.style.setProperty("--v", VIBES[s.vibe].v);
+  b.setAttribute("aria-label", `Go to ${s.time}, ${s.what}: ${s.name}`);
+  b.style.left = (50 + 37 * Math.sin(a)) + "%"; b.style.top = (50 - 37 * Math.cos(a)) + "%";
+  b.addEventListener("click", () => goTo(stopEls[i], "center"));
+  clock.appendChild(b); return b;
+});
+
+/* =========================================================
+   13. SKY, CLOCK HAND, ACTIVE NAV (on scroll)
+   ========================================================= */
+const root = document.documentElement, hand = $("#hand"), digital = $("#digital"), starsEl = $("#stars");
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = ([r, g, b]) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+let stops = [];
+function measure() {
+  stops = [...document.querySelectorAll("[data-bg]")].map(el => { const r = el.getBoundingClientRect(); return { y: r.top + scrollY + Math.min(r.height * .35, innerHeight * .6), c: hex(el.dataset.bg), h: +el.dataset.time }; }).sort((a, b) => a.y - b.y);
+}
+function at(y) {
+  if (y <= stops[0].y) return { c: stops[0].c, h: stops[0].h };
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i], b = stops[i + 1];
+    if (y <= b.y) { let k = (y - a.y) / Math.max(1, b.y - a.y); k = k * k * (3 - 2 * k); return { c: a.c.map((v, j) => v + (b.c[j] - v) * k), h: a.h + (b.h - a.h) * k }; }
+  }
+  const l = stops[stops.length - 1]; return { c: l.c, h: l.h };
+}
+let dark = false;
+const daySec = $("#day"), sections = ["map", "hoods", "day", "plan", "tips", "about"].map(id => document.getElementById(id));
+function update() {
+  const { c, h } = at(scrollY + innerHeight * .5);
+  root.style.setProperty("--bg", `rgb(${c.map(Math.round).join(",")})`);
+  const L = lum(c), d = L < .22;
+  if (d !== dark) { dark = d; root.style.setProperty("--fg", d ? "#FFF8EC" : "#1B1B1B"); }
+  starsEl.style.opacity = Math.max(0, Math.min(1, (.18 - L) / .14)).toFixed(2);
+  const hh = ((h % 24) + 24) % 24;
+  hand.style.transform = `translateY(-100%) rotate(${(Math.min(h, 30) / 24 * 360).toFixed(1)}deg)`;
+  hand.classList.toggle("moon", hh >= 20.5 || hh < 6.5);
+  const H = Math.floor(hh), M = Math.round((hh - H) * 60 / 15) * 15 % 60;
+  digital.textContent = `${String(H).padStart(2, "0")}:${String(M).padStart(2, "0")}`;
+  const dr = daySec.getBoundingClientRect();
+  clock.classList.toggle("on", dr.top < innerHeight * .4 && dr.bottom > innerHeight * .6);
+  let active = -1;
+  stopEls.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .55 && r.bottom > innerHeight * .45) active = i; });
+  dots.forEach((b, i) => b.classList.toggle("active", i === active));
+  let cur = -1;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+  navLinks.forEach((a, i) => a.classList.toggle("active", i === cur));
+}
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".pop").forEach(el => io.observe(el));
+
+let tick = false;
+addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { update(); tick = false; }); } }, { passive: true });
+addEventListener("resize", () => { measure(); update(); });
+addEventListener("load", () => { measure(); update(); });
+if (document.fonts) document.fonts.ready.then(() => { measure(); update(); });
+new ResizeObserver(() => { measure(); update(); }).observe(document.body);
+measure(); update();
+</script>
+</body>
+</html>
